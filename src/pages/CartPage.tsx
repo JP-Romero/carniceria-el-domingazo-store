@@ -65,40 +65,57 @@ const CartPage: React.FC = () => {
   const primaryTotal = isNio ? cartTotalNio : cartTotalUsd
   const secondaryTotal = isNio ? cartTotalUsd : cartTotalNio
 
-  // ---- Validations ----
-  const validateDetails = (): boolean => {
+  // ---- Validations (puras: no tocan estado, seguras para usar en render) ----
+  const getDetailsErrors = (): Record<string, string> => {
     const e: Record<string, string> = {}
     if (!customerName.trim()) e.name = 'Ingresa tu nombre completo'
     if (customerPhone.trim() && !/^[0-9\s\-]{7,}$/.test(customerPhone.trim())) {
       e.phone = 'Teléfono inválido'
     }
+    return e
+  }
+
+  const getDeliveryErrors = (): Record<string, string> => {
+    const e: Record<string, string> = {}
+    if (deliveryType === 'delivery' && !deliveryAddress.trim()) {
+      e.address = 'Ingresa la dirección de entrega'
+    }
+    return e
+  }
+
+  const getPaymentErrors = (): Record<string, string> => {
+    const e: Record<string, string> = {}
+    if (paymentMethod.startsWith('efectivo') && !cashAmount.trim()) {
+      e.cash = 'Indica con cuánto pagas (para preparar cambio)'
+    }
+    return e
+  }
+
+  // ---- Validaciones que actualizan el estado de errores (al enviar) ----
+  const validateDetails = (): boolean => {
+    const e = getDetailsErrors()
     setErrors(e)
     return Object.keys(e).length === 0
   }
 
   const validateDelivery = (): boolean => {
-    const e: Record<string, string> = {}
-    if (deliveryType === 'delivery' && !deliveryAddress.trim()) {
-      e.address = 'Ingresa la dirección de entrega'
-    }
+    const e = getDeliveryErrors()
     setErrors(e)
     return Object.keys(e).length === 0
   }
 
   const validatePayment = (): boolean => {
-    const e: Record<string, string> = {}
-    if (paymentMethod.startsWith('efectivo') && !cashAmount.trim()) {
-      e.cash = 'Indica con cuánto pagas (para preparar cambio)'
-    }
+    const e = getPaymentErrors()
     setErrors(e)
     return Object.keys(e).length === 0
   }
 
+  // canGoNext usa las validaciones puras (no dispara setState en render)
   const canGoNext = (step: Step): boolean => {
     switch (step) {
-      case 'details': return validateDetails()
-      case 'delivery': return validateDelivery()
-      case 'payment': return validatePayment()
+      case 'details': return Object.keys(getDetailsErrors()).length === 0
+      case 'delivery': return Object.keys(getDeliveryErrors()).length === 0
+      case 'payment': return Object.keys(getPaymentErrors()).length === 0
       default: return true
     }
   }

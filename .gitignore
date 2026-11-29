@@ -1,5 +1,28 @@
-node_modules
-dist
-dist-ssr
+# Dependencias
+node_modules/
+
+# Build
+dist/
+dist-ssr/
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor / SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
 *.local
-.npmrc
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local

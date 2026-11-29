@@ -315,7 +315,7 @@ const App = () => {
           onOpenAdmin={openAdmin}
         />
 
-        <main className="flex-1">
+        <main className="flex-1 pb-16 sm:pb-0">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/categoria/:slug" element={<CategoryPage />} />
