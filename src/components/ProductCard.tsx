@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Plus, Minus, Check, ShoppingCart, Tag, Award } from 'lucide-react'
+import { Plus, Minus, Check, ShoppingCart, Tag } from 'lucide-react'
 import { Product, ProductVariantOption } from '../types'
 
 interface ProductCardProps {
@@ -46,9 +46,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   const isNio = currency === 'NIO'
   const primaryPrice = isNio ? effectivePriceNio : effectivePriceUsd
-  const secondaryPrice = isNio ? effectivePriceUsd : effectivePriceNio
   const primarySymbol = isNio ? 'C$' : '$'
-  const secondarySymbol = isNio ? '$' : 'C$'
 
   // Unit display label
   const unitLabel = product.unit ? (product.unit.toLowerCase().includes('libra') ? 'lb' : product.unit) : 'ud'
@@ -60,7 +58,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const origDisplay = isNio ? origPriceNio : origPriceUsd
 
   return (
-    <div className="product-card flex flex-col justify-between overflow-hidden bg-white p-3.5 sm:p-4 group">
+    <div className="product-card flex flex-col justify-between overflow-hidden bg-white p-3.5 sm:p-4 group relative">
       {/* Product Image */}
       <div className="relative w-full aspect-4/3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center overflow-hidden mb-3 group-hover:bg-slate-100/60 transition-colors">
         <button
@@ -172,7 +170,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <span className="text-xs font-normal text-slate-500 ml-1">/{unitLabel}</span>
           </div>
           <div className="text-[11px] text-slate-400 font-medium">
-            ≈ {secondarySymbol} {secondaryPrice.toLocaleString(isNio ? 'en-US' : 'es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            ≈ {isNio ? '$' : 'C$'} {(!isNio ? primaryPrice : (effectivePriceNio / exchangeRate)).toLocaleString(isNio ? 'en-US' : 'es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </div>
         </div>
       </div>
