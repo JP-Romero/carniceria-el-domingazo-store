@@ -6,6 +6,7 @@ import { Footer } from './components/Footer'
 import { ProductDetailModal } from './components/ProductDetailModal'
 import { StoreAdminModal } from './components/StoreAdminModal'
 import { ScrollToTopButton } from './components/ScrollToTopButton'
+import { OfflineIndicator } from './components/OfflineIndicator'
 import { SortOption, PriceFilter } from './components/SortBar'
 import { supabase } from './lib/supabase'
 import { BusinessInfo, Category, Product, CartItem, ProductVariantOption } from './types'
@@ -405,6 +406,9 @@ const App = () => {
 
         {/* Floating Scroll to Top Button */}
         <ScrollToTopButton hasFloatingCartBar={cartCount > 0} />
+
+        {/* Offline Connectivity Toast */}
+        <OfflineIndicator />
 
         {/* Footer */}
         <Footer business={business} onOpenAdmin={openAdmin} />

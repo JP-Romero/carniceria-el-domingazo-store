@@ -5,6 +5,7 @@ import {
   Mail, Settings, LogIn, Home, ChevronDown, LogOut, Package, LayoutGrid,
 } from 'lucide-react'
 import { BusinessInfo, Category } from '../types'
+import { PWAInstallButton } from './PWAInstallButton'
 
 interface NavbarProps {
   business: BusinessInfo | null
@@ -201,6 +202,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Right Actions */}
             <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 ml-auto">
+              {/* Install PWA Button (desktop/tablet) */}
+              <PWAInstallButton variant="header" />
+
               {/* Currency Toggle */}
               <div className="hidden sm:flex items-center bg-[#ECF1EA] p-0.5 rounded-lg border border-[#D5DED2]">
                 <button
@@ -451,6 +455,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   Administrar tienda
                 </button>
               )}
+              <div className="pt-1">
+                <PWAInstallButton variant="drawer" onAction={onCloseMenu} />
+              </div>
             </div>
 
             {categories.length > 0 && (

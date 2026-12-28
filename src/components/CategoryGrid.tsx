@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, ChevronLeft, ChevronRight, Menu, Tag } from 'lucide-react'
 import { Category } from '../types'
@@ -24,10 +24,42 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
   const navigate = useNavigate()
   const { openMenu } = useStore()
   const scrollRef = useRef<HTMLDivElement>(null)
+  const [canScrollLeft, setCanScrollLeft] = useState(false)
+  const [canScrollRight, setCanScrollRight] = useState(false)
 
   const visibleCategories = useMemo(() => {
     return categories.filter((cat) => (categoryCounts[cat.id] || 0) > 0)
   }, [categories, categoryCounts])
+
+  const updateScrollButtons = useCallback(() => {
+    const el = scrollRef.current
+    if (!el) return
+    setCanScrollLeft(el.scrollLeft > 4)
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+  }, [])
+
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el) return
+
+    updateScrollButtons()
+    const rafId = requestAnimationFrame(updateScrollButtons)
+
+    el.addEventListener('scroll', updateScrollButtons, { passive: true })
+    window.addEventListener('resize', updateScrollButtons)
+
+    const observer = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(updateScrollButtons)
+      : null
+    observer?.observe(el)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      el.removeEventListener('scroll', updateScrollButtons)
+      window.removeEventListener('resize', updateScrollButtons)
+      observer?.disconnect()
+    }
+  }, [visibleCategories.length, discountCount, updateScrollButtons])
 
   if (visibleCategories.length === 0 && discountCount === 0) return null
 
@@ -63,15 +95,17 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
 
-        {/* Left Scroll Button (identical to right button) */}
-        <button
-          type="button"
-          onClick={handleScrollLeft}
-          aria-label="Desplazar categorías atrás"
-          className="hidden sm:flex items-center justify-center w-7 h-7 rounded-full bg-white border border-[#D5DED2] text-[#161B18] hover:bg-[#ECF1EA] shadow-2xs shrink-0 cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
+        {/* Left Scroll Button (shown only after scrolling forward) */}
+        {canScrollLeft && (
+          <button
+            type="button"
+            onClick={handleScrollLeft}
+            aria-label="Desplazar categorías atrás"
+            className="hidden sm:flex items-center justify-center w-7 h-7 rounded-full bg-white border border-[#D5DED2] text-[#161B18] hover:bg-[#ECF1EA] shadow-2xs shrink-0 cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+        )}
 
         {/* Scrollable category links without product counts */}
         <div
@@ -116,14 +150,16 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
         </div>
 
         {/* Right Scroll Button */}
-        <button
-          type="button"
-          onClick={handleScrollRight}
-          aria-label="Desplazar categorías adelante"
-          className="hidden sm:flex items-center justify-center w-7 h-7 rounded-full bg-white border border-[#D5DED2] text-[#161B18] hover:bg-[#ECF1EA] shadow-2xs shrink-0 cursor-pointer"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
+        {canScrollRight && (
+          <button
+            type="button"
+            onClick={handleScrollRight}
+            aria-label="Desplazar categorías adelante"
+            className="hidden sm:flex items-center justify-center w-7 h-7 rounded-full bg-white border border-[#D5DED2] text-[#161B18] hover:bg-[#ECF1EA] shadow-2xs shrink-0 cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        )}
       </div>
     </section>
   )
