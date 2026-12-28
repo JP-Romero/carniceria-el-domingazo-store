@@ -2,6 +2,7 @@ import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { HeroBanner } from '../components/HeroBanner'
 import { CategoryNav } from '../components/CategoryNav'
+import { CategoriesShowcase } from '../components/CategoriesShowcase'
 import { ProductCard } from '../components/ProductCard'
 import { SortBar } from '../components/SortBar'
 import { useStore } from '../store'
@@ -140,6 +141,9 @@ const HomePage: React.FC = () => {
         categoryCounts={categoryCounts}
         discountCount={discountCount}
       />
+
+      {/* All Categories Showcase (always visible on Home when not searching) */}
+      {!searchQuery && <CategoriesShowcase />}
 
       {/* Three Featured Sections */}
       <div className="space-y-2">
