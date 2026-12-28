@@ -1,31 +1,37 @@
 @import 'tailwindcss';
 
 :root {
-  --color-brand-primary: #8b1e1e;
-  --color-brand-hover: #731818;
-  --color-brand-gold: #c89d3c;
-  --color-brand-green: #16a34a;
+  --color-market-bg: #F6F8F5;
+  --color-market-surface: #ECF1EA;
+  --color-market-border: #D5DED2;
+  --color-market-text: #161B18;
+  --color-market-muted: #526058;
+  --color-brand-primary: #1F4D3A;
+  --color-brand-hover: #173B2C;
+  --color-brand-leaf: #4E7A5B;
+  --color-brand-soft: #DCE6DA;
+  --color-brand-green: #4E7A5B;
 }
 
 body {
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: #F6F8F5;
+  color: #161B18;
   overflow-x: hidden;
 }
 
-/* Tarjeta de producto estilo retail moderno (La Colonia / La Unión) */
+/* Tarjeta de producto fresca estilo mercado */
 .product-card {
   background-color: #ffffff;
   border-radius: 16px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid #D5DED2;
+  box-shadow: 0 2px 8px rgba(22, 27, 24, 0.04);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(139, 30, 30, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
-  border-color: #cbd5e1;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(31, 77, 58, 0.08), 0 3px 10px rgba(22, 27, 24, 0.04);
+  border-color: #B7C7B5;
 }
 
 /* Scrollbar horizontal elegante */
@@ -39,7 +45,7 @@ body {
 
 /* Category Grid hover animations */
 .category-card {
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .category-card:hover {
@@ -62,15 +68,5 @@ body {
 }
 
 .modal-panel {
-  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Discount badge pulse */
-@keyframes badgePulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-}
-
-.discount-badge {
-  animation: badgePulse 2s ease-in-out infinite;
+  animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }

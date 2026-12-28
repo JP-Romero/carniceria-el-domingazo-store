@@ -80,9 +80,9 @@ const CategoryPage: React.FC = () => {
   if (loading) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16 text-center">
-        <div className="w-14 h-14 border-4 border-[#8b1e1e]/20 border-t-[#8b1e1e] rounded-full animate-spin mx-auto mb-4" />
-        <h3 className="text-base font-bold text-slate-800">Cargando catálogo de productos...</h3>
-        <p className="text-xs text-slate-500 mt-1">Conectando con Carnicería El Domingazo en vivo</p>
+        <div className="w-14 h-14 border-4 border-[#1F4D3A]/25 border-t-[#1F4D3A] rounded-full animate-spin mx-auto mb-4" />
+        <h3 className="text-base font-bold text-[#161B18]">Cargando catálogo de productos...</h3>
+        <p className="text-xs text-[#526058] mt-1">Conectando con Carnicería El Domingazo en vivo</p>
       </div>
     )
   }
@@ -90,15 +90,15 @@ const CategoryPage: React.FC = () => {
   if (error) {
     return (
       <div className="max-w-md mx-auto px-4 py-16 text-center">
-        <div className="w-14 h-14 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-3">
+        <div className="w-14 h-14 rounded-full bg-[#ECF1EA] text-red-600 flex items-center justify-center mx-auto mb-3">
           <AlertCircle className="w-7 h-7" />
         </div>
-        <h3 className="text-base font-bold text-slate-900 mb-1">No se pudo cargar la tienda</h3>
-        <p className="text-xs text-slate-500 mb-4">{error}</p>
+        <h3 className="text-base font-bold text-[#161B18] mb-1">No se pudo cargar la tienda</h3>
+        <p className="text-xs text-[#526058] mb-4">{error}</p>
         <button
           type="button"
           onClick={refresh}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-[#8b1e1e] text-white text-xs font-bold rounded-xl shadow-xs hover:bg-[#731818]"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-[#1F4D3A] text-white text-xs font-bold rounded-xl shadow-xs hover:bg-[#173B2C]"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           Reintentar
@@ -127,7 +127,7 @@ const CategoryPage: React.FC = () => {
         {/* Section Header with category name and back link */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-[#161B18] tracking-tight">
               {categoryName}
             </h2>
           </div>
@@ -135,7 +135,7 @@ const CategoryPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="text-sm text-[#8b1e1e] font-bold hover:underline"
+              className="text-sm text-[#1F4D3A] font-bold hover:underline"
             >
               ← Volver al inicio
             </button>
@@ -156,14 +156,14 @@ const CategoryPage: React.FC = () => {
 
         {/* Products Grid */}
         {filteredProducts.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-lg mx-auto">
-            <div className="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <div className="bg-white rounded-2xl border border-[#D5DED2] p-12 text-center max-w-lg mx-auto">
+            <div className="w-16 h-16 rounded-full bg-[#ECF1EA] text-[#6B7870] flex items-center justify-center mx-auto mb-3">
               <Search className="w-8 h-8" />
             </div>
-            <h3 className="text-base font-bold text-slate-800 mb-1">
+            <h3 className="text-base font-bold text-[#161B18] mb-1">
               No se encontraron productos
             </h3>
-            <p className="text-xs text-slate-500 mb-4">
+            <p className="text-xs text-[#526058] mb-4">
               Intenta buscando con otro término o selecciona otra categoría de la tienda.
             </p>
           </div>

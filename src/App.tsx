@@ -300,7 +300,7 @@ const App = () => {
 
   return (
     <StoreContext.Provider value={store}>
-      <div className="min-h-screen bg-[#f8fafc] flex flex-col font-sans selection:bg-[#8b1e1e] selection:text-white">
+      <div className="min-h-screen bg-[#F6F8F5] flex flex-col font-sans selection:bg-[#1F4D3A] selection:text-white">
         <Navbar
           business={business}
           user={user}
@@ -313,6 +313,10 @@ const App = () => {
           cartTotalUsd={cartTotalUsd}
           onOpenCart={openCart}
           onOpenAdmin={openAdmin}
+          onSignOut={async () => {
+            await signOut()
+            navigate('/')
+          }}
         />
 
         <main className="flex-1 pb-16 sm:pb-0">
@@ -334,10 +338,10 @@ const App = () => {
             <button
               type="button"
               onClick={openCart}
-              className="w-full bg-[#8b1e1e] text-white p-3.5 rounded-2xl shadow-xl flex items-center justify-between active:scale-[0.98] transition-transform"
+              className="w-full bg-[#1F4D3A] text-white p-3.5 rounded-2xl shadow-xl flex items-center justify-between active:scale-[0.98] transition-transform"
             >
               <div className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-[#facc15] text-[#8b1e1e] text-xs font-black flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[#DCE6DA] text-[#1F4D3A] text-xs font-black flex items-center justify-center">
                   {cartCount}
                 </span>
                 <span className="text-xs font-bold">Ver Carrito</span>
