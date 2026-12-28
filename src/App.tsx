@@ -7,6 +7,7 @@ import { ProductDetailModal } from './components/ProductDetailModal'
 import { StoreAdminModal } from './components/StoreAdminModal'
 import { ScrollToTopButton } from './components/ScrollToTopButton'
 import { OfflineIndicator } from './components/OfflineIndicator'
+import { PWAInstallBanner } from './components/PWAInstallBanner'
 import { SortOption, PriceFilter } from './components/SortBar'
 import { supabase } from './lib/supabase'
 import { BusinessInfo, Category, Product, CartItem, ProductVariantOption } from './types'
@@ -406,6 +407,9 @@ const App = () => {
 
         {/* Floating Scroll to Top Button */}
         <ScrollToTopButton hasFloatingCartBar={cartCount > 0} />
+
+        {/* Smart PWA Install Banner (auto-hides when installed) */}
+        <PWAInstallBanner logoUrl={business?.logo_url} hasFloatingCartBar={cartCount > 0} />
 
         {/* Offline Connectivity Toast */}
         <OfflineIndicator />
