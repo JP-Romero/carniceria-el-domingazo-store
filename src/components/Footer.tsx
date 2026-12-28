@@ -1,5 +1,5 @@
 import React from 'react'
-import { MapPin, Phone, Clock, ShieldCheck, Heart, Settings, Mail, Facebook, Instagram } from 'lucide-react'
+import { MapPin, Phone, Clock, ShieldCheck, Heart, Settings, Mail } from 'lucide-react'
 import { BusinessInfo } from '../types'
 import { Link } from 'react-router-dom'
 

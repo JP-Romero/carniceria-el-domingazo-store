@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useStore } from '../store'
 import {
   User, Phone, MapPin, Truck, CreditCard, FileText, Clock,
-  LogOut, ChevronRight, ArrowRight, ShieldCheck, Award,
+  LogOut, ChevronRight, ArrowRight, ShieldCheck, Award, Mail, ShoppingBag,
 } from 'lucide-react'
 
 const ProfilePage: React.FC = () => {
@@ -278,7 +278,5 @@ const ProfilePage: React.FC = () => {
     </div>
   )
 }
-
-import { ShoppingBag } from 'lucide-react'
 
 export default ProfilePage

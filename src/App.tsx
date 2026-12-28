@@ -92,8 +92,8 @@ const App = () => {
     fetchStoreData()
     // Check for existing session
     getSession().then(session => {
-      if (session) {
-        setUser(session.user)
+      if (session?.user) {
+        setUser({ id: session.user.id, email: session.user.email || '' })
         setSession(session)
       }
     })
@@ -199,7 +199,7 @@ const App = () => {
       if (sessionError) return null
       if (!data.session) return null
       setSession(data.session)
-      setUser(data.session.user)
+      setUser({ id: data.session.user.id, email: data.session.user.email || '' })
       return data.session
     } catch {
       return null
@@ -214,7 +214,7 @@ const App = () => {
     if (signInError) throw signInError
     if (data.session) {
       setSession(data.session)
-      setUser(data.session.user)
+      setUser({ id: data.session.user.id, email: data.session.user.email || '' })
     }
   }
 
@@ -232,7 +232,7 @@ const App = () => {
     if (signUpError) throw signUpError
     if (data.session) {
       setSession(data.session)
-      setUser(data.session.user)
+      setUser({ id: data.session.user.id, email: data.session.user.email || '' })
     }
   }
 
@@ -324,7 +324,7 @@ const App = () => {
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/404" element={<Navigate to="/" replace />} />
-            <Route element={<Navigate to="/" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
 
