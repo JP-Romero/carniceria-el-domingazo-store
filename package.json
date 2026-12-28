@@ -20,7 +20,6 @@
     "workbox-window": "^7.4.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.72.4",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.0.0",
     "@types/node": "^22.10.7",
