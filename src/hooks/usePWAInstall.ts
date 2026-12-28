@@ -6,15 +6,14 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const INSTALLED_STORAGE_KEY = 'domingazo_pwa_installed'
-const DISMISSED_STORAGE_KEY = 'domingazo_pwa_banner_dismissed_at'
-const DISMISS_COOLDOWN_MS = 3 * 24 * 60 * 60 * 1000 // 3 días
+const DISMISSED_STORAGE_KEY = 'domingazo_pwa_banner_hidden'
+const LEGACY_DISMISSED_KEY = 'domingazo_pwa_banner_dismissed_at'
 
 function checkStandaloneMode(): boolean {
   if (typeof window === 'undefined') return false
   const matchesDisplayMode =
     window.matchMedia('(display-mode: standalone)').matches ||
-    window.matchMedia('(display-mode: window-controls-overlay)').matches ||
-    window.matchMedia('(display-mode: minimal-ui)').matches
+    window.matchMedia('(display-mode: window-controls-overlay)').matches
   const isIOSStandalone =
     (window.navigator as unknown as { standalone?: boolean }).standalone === true
   const isAndroidApp =
@@ -31,11 +30,7 @@ function checkStandaloneMode(): boolean {
 function checkBannerDismissed(): boolean {
   if (typeof window === 'undefined') return false
   try {
-    const raw = localStorage.getItem(DISMISSED_STORAGE_KEY)
-    if (!raw) return false
-    const dismissedAt = Number(raw)
-    if (Number.isNaN(dismissedAt)) return false
-    return Date.now() - dismissedAt < DISMISS_COOLDOWN_MS
+    return sessionStorage.getItem(DISMISSED_STORAGE_KEY) === 'true'
   } catch {
     return false
   }
@@ -49,6 +44,12 @@ export function usePWAInstall() {
   const [isAndroid, setIsAndroid] = useState(false)
 
   useEffect(() => {
+    try {
+      localStorage.removeItem(LEGACY_DISMISSED_KEY)
+    } catch {
+      // ignore storage errors
+    }
+
     const updateInstalledState = () => {
       if (checkStandaloneMode()) {
         setIsInstalled(true)
@@ -119,7 +120,7 @@ export function usePWAInstall() {
       setDeferredPrompt(null)
       try {
         localStorage.setItem(INSTALLED_STORAGE_KEY, 'true')
-        localStorage.removeItem(DISMISSED_STORAGE_KEY)
+        sessionStorage.removeItem(DISMISSED_STORAGE_KEY)
       } catch {
         // ignore storage errors
       }
@@ -145,7 +146,7 @@ export function usePWAInstall() {
       setDeferredPrompt(null)
       try {
         localStorage.setItem(INSTALLED_STORAGE_KEY, 'true')
-        localStorage.removeItem(DISMISSED_STORAGE_KEY)
+        sessionStorage.removeItem(DISMISSED_STORAGE_KEY)
       } catch {
         // ignore storage errors
       }
@@ -157,7 +158,7 @@ export function usePWAInstall() {
   const dismissBanner = () => {
     setIsBannerDismissed(true)
     try {
-      localStorage.setItem(DISMISSED_STORAGE_KEY, String(Date.now()))
+      sessionStorage.setItem(DISMISSED_STORAGE_KEY, 'true')
     } catch {
       // ignore storage errors
     }

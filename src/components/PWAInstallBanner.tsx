@@ -45,7 +45,7 @@ export const PWAInstallBanner: React.FC<PWAInstallBannerProps> = ({
     }
     const timer = window.setTimeout(() => {
       setReadyToShow(true)
-    }, 1000)
+    }, 300)
     return () => window.clearTimeout(timer)
   }, [isInstalled, isBannerDismissed])
 
