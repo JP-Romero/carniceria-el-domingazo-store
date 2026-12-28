@@ -2,12 +2,13 @@ import React, { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Search, ShoppingBag, Phone, MapPin, X, User, Clock,
-  Mail, Menu, Settings, LogIn, Home, ChevronDown, LogOut, Package, LayoutGrid,
+  Mail, Settings, LogIn, Home, ChevronDown, LogOut, Package, LayoutGrid,
 } from 'lucide-react'
-import { BusinessInfo } from '../types'
+import { BusinessInfo, Category } from '../types'
 
 interface NavbarProps {
   business: BusinessInfo | null
+  categories?: Category[]
   user: { id: string; email: string } | null
   searchQuery: string
   setSearchQuery: (query: string) => void
@@ -17,12 +18,15 @@ interface NavbarProps {
   cartTotalNio: number
   cartTotalUsd: number
   onOpenCart: () => void
+  isMenuOpen: boolean
+  onCloseMenu: () => void
   onOpenAdmin?: () => void
   onSignOut?: () => void
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   business,
+  categories = [],
   user,
   searchQuery,
   setSearchQuery,
@@ -32,10 +36,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   cartTotalNio,
   cartTotalUsd,
   onOpenCart,
+  isMenuOpen,
+  onCloseMenu,
   onOpenAdmin,
   onSignOut,
 }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchFocused, setSearchFocused] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const searchRef = useRef<HTMLDivElement>(null)
@@ -113,28 +118,20 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="max-w-[1400px] mx-auto px-4">
           <div className="flex items-center justify-between gap-4 py-3 sm:py-4">
 
-            {/* Mobile Menu Button */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-[#2A332D] hover:text-[#1F4D3A] transition-colors"
-              aria-label="Menu"
-            >
-              <Menu className="w-6 h-6" />
-            </button>
-
-            {/* Logo */}
-            <Link to="/" className="flex items-center gap-2.5 shrink-0">
-              <img
-                src={business?.logo_url || '/logo-domingazo.jpg'}
-                alt={business?.name || 'Carniceria El Domingazo'}
-                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-[#1F4D3A] object-cover shadow-sm bg-white"
-              />
+            {/* Logo (floating emblem & larger wordmark) */}
+            <Link to="/" className="flex items-center gap-3 sm:gap-3.5 shrink-0 group">
+              <div className="relative w-14 h-11 sm:w-[78px] sm:h-12 shrink-0">
+                <img
+                  src={business?.logo_url || '/logo-domingazo.jpg'}
+                  alt={business?.name || 'Carniceria El Domingazo'}
+                  className="absolute left-0 -top-1 sm:-top-2 w-14 h-14 sm:w-[78px] sm:h-[78px] rounded-full border-[3px] border-[#1F4D3A] ring-4 ring-white object-cover shadow-xl bg-white z-50 transition-transform duration-200 group-hover:scale-105"
+                />
+              </div>
               <div className="hidden xs:block sm:block">
-                <h1 className="text-base sm:text-lg font-black tracking-tight text-[#161B18] leading-none">
+                <h1 className="text-lg sm:text-2xl font-black tracking-tight text-[#161B18] leading-none">
                   EL <span className="text-[#1F4D3A]">DOMINGAZO</span>
                 </h1>
-                <p className="text-[9px] sm:text-[10px] text-[#526058] font-semibold tracking-widest uppercase mt-0.5">
+                <p className="text-[10px] sm:text-[11px] text-[#526058] font-semibold tracking-widest uppercase mt-0.5">
                   Carniceria & Supermercado
                 </p>
               </div>
@@ -204,16 +201,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Right Actions */}
             <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 ml-auto">
-              {/* Home Link */}
-              <button
-                type="button"
-                onClick={() => navigate('/')}
-                className="hidden lg:flex items-center gap-1.5 px-3 py-2 text-[#2A332D] hover:text-[#1F4D3A] hover:bg-[#ECF1EA] rounded-lg text-xs font-semibold transition-all"
-              >
-                <Home className="w-4 h-4" />
-                <span>Inicio</span>
-              </button>
-
               {/* Currency Toggle */}
               <div className="hidden sm:flex items-center bg-[#ECF1EA] p-0.5 rounded-lg border border-[#D5DED2]">
                 <button
@@ -356,7 +343,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Mobile Search Bar */}
-          <div className="md:hidden pb-3">
+          <div className="md:hidden pt-3 pb-3">
             <div className="relative">
               <Search className="w-4 h-4 text-[#6B7870] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
@@ -380,10 +367,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* ═══════════════ Mobile Menu Drawer ═══════════════ */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50">
-          <div className="absolute inset-0 bg-slate-900/50" onClick={() => setMobileMenuOpen(false)} />
+      {/* ═══════════════ Menu & Categories Drawer (PC & Mobile) ═══════════════ */}
+      {isMenuOpen && (
+        <div className="fixed inset-0 z-50">
+          <div className="absolute inset-0 bg-[#161B18]/50 backdrop-blur-xs" onClick={onCloseMenu} />
           <div className="absolute left-0 top-0 bottom-0 w-72 bg-white shadow-2xl overflow-y-auto">
             <div className="p-4 border-b border-[#E4EBE2]">
               <div className="flex items-center justify-between">
@@ -400,7 +387,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={onCloseMenu}
                   className="p-1.5 text-[#6B7870] hover:text-[#2A332D]"
                 >
                   <X className="w-5 h-5" />
@@ -412,7 +399,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 onClick={() => {
                   navigate('/')
-                  setMobileMenuOpen(false)
+                  onCloseMenu()
                 }}
                 className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#ECF1EA] text-[#2A332D] text-sm font-medium transition-colors"
               >
@@ -422,7 +409,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 onClick={() => {
                   navigate('/carrito')
-                  setMobileMenuOpen(false)
+                  onCloseMenu()
                 }}
                 className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#ECF1EA] text-[#2A332D] text-sm font-medium transition-colors"
               >
@@ -433,7 +420,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   onClick={() => {
                     navigate('/profile')
-                    setMobileMenuOpen(false)
+                    onCloseMenu()
                   }}
                   className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#ECF1EA] text-[#2A332D] text-sm font-medium transition-colors"
                 >
@@ -444,7 +431,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   onClick={() => {
                     navigate('/login')
-                    setMobileMenuOpen(false)
+                    onCloseMenu()
                   }}
                   className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#ECF1EA] text-[#2A332D] text-sm font-medium transition-colors"
                 >
@@ -456,7 +443,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   onClick={() => {
                     onOpenAdmin()
-                    setMobileMenuOpen(false)
+                    onCloseMenu()
                   }}
                   className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-[#ECF1EA] text-[#2A332D] text-sm font-medium transition-colors"
                 >
@@ -465,6 +452,39 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </button>
               )}
             </div>
+
+            {categories.length > 0 && (
+              <div className="p-3 border-t border-[#E4EBE2]">
+                <div className="flex items-center justify-between px-3 mb-2">
+                  <p className="text-[11px] text-[#526058] uppercase tracking-wider font-bold">Categorías</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigate('/categorias')
+                      onCloseMenu()
+                    }}
+                    className="text-[11px] font-bold text-[#1F4D3A] hover:underline cursor-pointer"
+                  >
+                    Ver todas
+                  </button>
+                </div>
+                <div className="space-y-0.5 max-h-60 overflow-y-auto">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => {
+                        navigate(`/categoria/${cat.id}`)
+                        onCloseMenu()
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-lg hover:bg-[#ECF1EA] text-[#2A332D] hover:text-[#1F4D3A] text-xs font-medium transition-colors cursor-pointer"
+                    >
+                      {cat.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="p-3 border-t border-[#E4EBE2] mt-2">
               <p className="px-3 text-[10px] text-[#6B7870] uppercase tracking-wider font-bold mb-2">Contacto</p>

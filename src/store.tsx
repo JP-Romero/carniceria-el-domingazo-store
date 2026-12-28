@@ -63,6 +63,8 @@ export interface StoreContextValue {
 
   openCart: () => void
   closeCart: () => void
+  openMenu: () => void
+  closeMenu: () => void
   openAdmin: () => void
   refresh: () => void
 }

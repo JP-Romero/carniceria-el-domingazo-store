@@ -5,12 +5,14 @@ import { CartDrawer } from './components/CartDrawer'
 import { Footer } from './components/Footer'
 import { ProductDetailModal } from './components/ProductDetailModal'
 import { StoreAdminModal } from './components/StoreAdminModal'
+import { ScrollToTopButton } from './components/ScrollToTopButton'
 import { SortOption, PriceFilter } from './components/SortBar'
 import { supabase } from './lib/supabase'
 import { BusinessInfo, Category, Product, CartItem, ProductVariantOption } from './types'
 import { StoreContext, StoreContextValue } from './store'
 import HomePage from './pages/HomePage'
 import CategoryPage from './pages/CategoryPage'
+import CategoriesPage from './pages/CategoriesPage'
 import ProductPage from './pages/ProductPage'
 import CartPage from './pages/CartPage'
 import ProfilePage from './pages/ProfilePage'
@@ -36,6 +38,7 @@ const App = () => {
     }
   })
   const [isCartOpen, setIsCartOpen] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [selectedProductForDetail, setSelectedProductForDetail] = useState<Product | null>(null)
   const [isAdminOpen, setIsAdminOpen] = useState(false)
   const [sortBy, setSortBy] = useState<SortOption>('featured')
@@ -190,6 +193,8 @@ const App = () => {
 
   const openCart = () => setIsCartOpen(true)
   const closeCart = () => setIsCartOpen(false)
+  const openMenu = () => setIsMenuOpen(true)
+  const closeMenu = () => setIsMenuOpen(false)
   const openAdmin = () => setIsAdminOpen(true)
 
   // ---- Auth Methods ----
@@ -288,6 +293,8 @@ const App = () => {
     getCartQuantity: getProductCartQuantity,
     openCart,
     closeCart,
+    openMenu,
+    closeMenu,
     openAdmin,
     refresh: fetchStoreData,
   }
@@ -303,6 +310,7 @@ const App = () => {
       <div className="min-h-screen bg-[#F6F8F5] flex flex-col font-sans selection:bg-[#1F4D3A] selection:text-white">
         <Navbar
           business={business}
+          categories={categories}
           user={user}
           searchQuery={searchQuery}
           setSearchQuery={handleSearchQueryChange}
@@ -312,6 +320,8 @@ const App = () => {
           cartTotalNio={cartTotalNio}
           cartTotalUsd={cartTotalUsd}
           onOpenCart={openCart}
+          isMenuOpen={isMenuOpen}
+          onCloseMenu={closeMenu}
           onOpenAdmin={openAdmin}
           onSignOut={async () => {
             await signOut()
@@ -322,6 +332,7 @@ const App = () => {
         <main className="flex-1 pb-16 sm:pb-0">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/categorias" element={<CategoriesPage />} />
             <Route path="/categoria/:slug" element={<CategoryPage />} />
             <Route path="/producto/:id" element={<ProductPage />} />
             <Route path="/carrito" element={<CartPage />} />
@@ -391,6 +402,9 @@ const App = () => {
           products={products}
           onReload={fetchStoreData}
         />
+
+        {/* Floating Scroll to Top Button */}
+        <ScrollToTopButton hasFloatingCartBar={cartCount > 0} />
 
         {/* Footer */}
         <Footer business={business} onOpenAdmin={openAdmin} />
