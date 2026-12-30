@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Plus, Minus, ShoppingCart, Package } from 'lucide-react'
+import { Plus, Minus, ShoppingCart } from 'lucide-react'
 import { Product, ProductVariantOption } from '../types'
 
 interface ProductCardProps {
@@ -74,10 +74,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 loading="lazy"
               />
             ) : (
-              <div className="flex flex-col items-center justify-center text-[#4E7A5B] p-4 text-center">
-                <Package className="w-8 h-8 mb-1.5 opacity-70" />
-                <span className="text-[11px] font-semibold text-[#526058]">
-                  El Domingazo
+              <div className="w-full h-full bg-[#F8FAFC] flex flex-col items-center justify-center p-4 text-center">
+                <span className="text-4xl mb-2 select-none leading-none" aria-hidden="true">
+                  🛒
+                </span>
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  EL DOMINGAZO
                 </span>
               </div>
             )}

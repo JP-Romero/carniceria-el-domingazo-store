@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Plus, Minus, ShoppingCart, X, Package, ShieldCheck, Truck, Leaf } from 'lucide-react'
+import { Plus, Minus, ShoppingCart, X, ShieldCheck, Truck, Leaf } from 'lucide-react'
 import { Product, ProductVariantOption } from '../types'
 
 interface ProductDetailModalProps {
@@ -106,10 +106,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   className="w-full max-w-[280px] aspect-square object-contain rounded-2xl"
                 />
               ) : (
-                <div className="w-full max-w-[280px] aspect-square rounded-2xl bg-[#F6F8F5] border border-[#D5DED2] flex flex-col items-center justify-center text-[#4E7A5B]">
-                  <Package className="w-12 h-12 mb-2 opacity-70" />
-                  <span className="text-xs font-semibold text-[#526058]">
-                    Carnicería El Domingazo
+                <div className="w-full max-w-[280px] aspect-square rounded-2xl bg-[#F8FAFC] border border-slate-100 flex flex-col items-center justify-center p-6 text-center">
+                  <span className="text-5xl mb-3 select-none leading-none" aria-hidden="true">
+                    🛒
+                  </span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    EL DOMINGAZO
                   </span>
                 </div>
               )}
