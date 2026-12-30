@@ -36,11 +36,16 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
 
   useEffect(() => {
     if (!isMegaMenuOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsMegaMenuOpen(false)
     }
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
   }, [isMegaMenuOpen])
 
   const handleToggleMegaMenu = () => {
@@ -63,8 +68,8 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
     if (activeMenuCategoryId === 'offers') {
       return products
         .filter((p) => p.discount_percentage && p.discount_percentage > 0)
-        .slice(0, 24)
         .map((p) => ({ label: p.name, productId: p.id }))
+        .sort((a, b) => a.label.localeCompare(b.label, 'es', { sensitivity: 'base' }))
     }
     if (!activeCategory) return []
     const catProducts = products.filter((p) => p.category_id === activeCategory.id)
@@ -220,7 +225,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
             className="absolute left-0 top-full mt-2 w-full max-w-[780px] bg-white rounded-xl shadow-2xl border border-[#D5DED2] z-50 overflow-hidden flex flex-col sm:flex-row"
           >
             {/* Left Column: Main Categories */}
-            <div className="w-full sm:w-60 md:w-64 border-b sm:border-b-0 sm:border-r border-[#E4EBE2] max-h-[38vh] sm:max-h-[480px] overflow-y-auto py-1.5 bg-white shrink-0">
+            <div className="w-full sm:w-60 md:w-64 border-b sm:border-b-0 sm:border-r border-[#E4EBE2] max-h-[38vh] sm:max-h-[480px] overflow-y-auto overscroll-contain py-1.5 bg-white shrink-0">
               {discountCount > 0 && (
                 <button
                   type="button"
@@ -258,8 +263,8 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
               })}
             </div>
 
-            {/* Right Column: "Ver todo en ..." + 2-column sub-items */}
-            <div className="flex-1 p-5 sm:p-6 max-h-[42vh] sm:max-h-[480px] overflow-y-auto bg-white">
+            {/* Right Column: "Ver todo en ..." + alphabetical columns */}
+            <div className="flex-1 p-5 sm:p-6 max-h-[42vh] sm:max-h-[480px] overflow-y-auto overscroll-contain bg-white">
               <button
                 type="button"
                 onClick={() => {
@@ -277,7 +282,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
               </button>
 
               {activeSubItems.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5">
+                <div className="columns-1 sm:columns-2 gap-x-8">
                   {activeSubItems.map((item, idx) => (
                     <button
                       key={`${item.label}-${idx}`}
@@ -292,7 +297,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
                           navigate(`/categoria/${activeCategory.id}`)
                         }
                       }}
-                      className="text-[13px] text-[#46534B] hover:text-[#1F4D3A] hover:underline text-left transition-colors cursor-pointer truncate py-0.5"
+                      className="block w-full break-inside-avoid text-[13px] text-[#46534B] hover:text-[#1F4D3A] hover:underline text-left transition-colors cursor-pointer truncate py-1.5"
                     >
                       {item.label}
                     </button>

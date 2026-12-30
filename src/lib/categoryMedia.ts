@@ -292,12 +292,16 @@ export function getCategorySubcategories(
       }
     }
     if (matchedItems.length >= 2) {
-      return matchedItems
+      return matchedItems.sort((a, b) =>
+        a.label.localeCompare(b.label, 'es', { sensitivity: 'base' }),
+      )
     }
   }
 
-  return categoryProducts.slice(0, 24).map((p) => ({
-    label: p.name,
-    productId: p.id,
-  }))
+  return categoryProducts
+    .map((p) => ({
+      label: p.name,
+      productId: p.id,
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label, 'es', { sensitivity: 'base' }))
 }
