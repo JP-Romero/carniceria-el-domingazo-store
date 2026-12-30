@@ -12,7 +12,7 @@ import {
   PawPrint,
   HeartPulse,
   Droplets,
-  Package,
+  ShoppingCart,
   UtensilsCrossed,
   Tag,
 } from 'lucide-react'
@@ -136,5 +136,5 @@ export function getCategoryIcon(name: string) {
   if (lower.includes('abarrote') || lower.includes('grano') || lower.includes('despensa') || lower.includes('harina')) {
     return ShoppingBasket
   }
-  return Package
+  return ShoppingCart
 }
