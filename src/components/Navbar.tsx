@@ -1,11 +1,13 @@
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef, useEffect, useMemo } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   Search, ShoppingBag, Phone, MapPin, X, User, Clock,
-  Mail, Settings, LogIn, Home, ChevronDown, LogOut, Package, Menu,
+  Mail, Settings, LogIn, Home, ChevronDown, ChevronLeft, ChevronRight, LogOut, Package, Menu,
 } from 'lucide-react'
 import { BusinessInfo, Category } from '../types'
 import { PWAInstallButton } from './PWAInstallButton'
+import { useStore } from '../store'
+import { getCategorySubcategories } from '../lib/categoryMedia'
 
 interface NavbarProps {
   business: BusinessInfo | null
@@ -44,10 +46,33 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [searchFocused, setSearchFocused] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
+  const [mobileCatDrawerOpen, setMobileCatDrawerOpen] = useState(false)
+  const [selectedMobileCategory, setSelectedMobileCategory] = useState<Category | null>(null)
   const searchRef = useRef<HTMLDivElement>(null)
   const userMenuRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
   const location = useLocation()
+  const { products, categoryCounts, discountCount } = useStore()
+
+  const visibleCategories = useMemo(
+    () => categories.filter((cat) => (categoryCounts[cat.id] || 0) > 0),
+    [categories, categoryCounts],
+  )
+
+  const mobileSubItems = useMemo(() => {
+    if (!selectedMobileCategory) return []
+    const catProducts = products.filter((p) => p.category_id === selectedMobileCategory.id)
+    return getCategorySubcategories(selectedMobileCategory.name, catProducts)
+  }, [selectedMobileCategory, products])
+
+  useEffect(() => {
+    if (!mobileCatDrawerOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [mobileCatDrawerOpen])
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -600,9 +625,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             type="button"
-            onClick={() => navigate('/categorias')}
+            onClick={() => {
+              setSelectedMobileCategory(null)
+              setMobileCatDrawerOpen(true)
+            }}
             className={`flex flex-col items-center justify-center gap-1 p-1 transition-colors cursor-pointer ${
-              location.pathname.startsWith('/categoria')
+              mobileCatDrawerOpen || location.pathname.startsWith('/categoria')
                 ? 'text-[#1F4D3A]'
                 : 'text-[#46534B] hover:text-[#1F4D3A]'
             }`}
@@ -612,6 +640,111 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         </div>
       </nav>
+
+      {/* Mobile Categories Slide-Over Drawer (La Colonia style) */}
+      {mobileCatDrawerOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div
+            className="fixed inset-0 bg-[#161B18]/40"
+            onClick={() => setMobileCatDrawerOpen(false)}
+            aria-hidden="true"
+          />
+          <div
+            role="dialog"
+            aria-label="Categorías"
+            className="fixed inset-y-0 left-0 w-[84vw] max-w-[340px] bg-white shadow-2xl flex flex-col"
+          >
+            {/* Drawer Header */}
+            <div className="px-4 py-3.5 border-b border-[#E4EBE2] flex items-center justify-between shrink-0">
+              {selectedMobileCategory ? (
+                <button
+                  type="button"
+                  onClick={() => setSelectedMobileCategory(null)}
+                  className="inline-flex items-center gap-1.5 text-base font-bold text-[#161B18] hover:text-[#1F4D3A] cursor-pointer truncate pr-2"
+                >
+                  <ChevronLeft className="w-5 h-5 shrink-0" />
+                  <span className="truncate">{selectedMobileCategory.name}</span>
+                </button>
+              ) : (
+                <span className="text-base font-bold text-[#161B18]">Categorías</span>
+              )}
+              <button
+                type="button"
+                onClick={() => setMobileCatDrawerOpen(false)}
+                className="p-1 text-[#526058] hover:text-[#161B18] cursor-pointer"
+                aria-label="Cerrar categorías"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Drawer Body */}
+            <div className="flex-1 overflow-y-auto overscroll-contain divide-y divide-[#F0F4EF]">
+              {!selectedMobileCategory ? (
+                <>
+                  {discountCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchQuery('')
+                        setMobileCatDrawerOpen(false)
+                        navigate('/categoria/offers')
+                      }}
+                      className="w-full flex items-center justify-between px-4 py-3.5 text-left text-sm font-medium text-[#161B18] hover:bg-[#F6F8F5] transition-colors cursor-pointer"
+                    >
+                      <span>Ofertas</span>
+                    </button>
+                  )}
+                  {visibleCategories.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setSelectedMobileCategory(cat)}
+                      className="w-full flex items-center justify-between px-4 py-3.5 text-left text-sm font-medium text-[#161B18] hover:bg-[#F6F8F5] transition-colors cursor-pointer"
+                    >
+                      <span className="truncate pr-2">{cat.name}</span>
+                      <ChevronRight className="w-4 h-4 text-[#6B7870] shrink-0" />
+                    </button>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery('')
+                      setMobileCatDrawerOpen(false)
+                      navigate(`/categoria/${selectedMobileCategory.id}`)
+                    }}
+                    className="w-full px-4 py-3.5 text-left text-sm font-bold text-[#1F4D3A] hover:bg-[#F6F8F5] transition-colors cursor-pointer"
+                  >
+                    Ver todo en {selectedMobileCategory.name}
+                  </button>
+                  {mobileSubItems.map((item, idx) => (
+                    <button
+                      key={`${item.label}-${idx}`}
+                      type="button"
+                      onClick={() => {
+                        setMobileCatDrawerOpen(false)
+                        if (item.productId) {
+                          setSearchQuery('')
+                          navigate(`/producto/${item.productId}`)
+                        } else {
+                          setSearchQuery(item.searchTerm || '')
+                          navigate(`/categoria/${selectedMobileCategory.id}`)
+                        }
+                      }}
+                      className="w-full px-4 py-3 text-left text-sm text-[#2A332D] hover:bg-[#F6F8F5] transition-colors cursor-pointer truncate"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </>
   )
 }
