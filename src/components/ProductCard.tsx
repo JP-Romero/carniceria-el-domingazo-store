@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Plus, Minus, ShoppingCart } from 'lucide-react'
+import { Plus, Minus } from 'lucide-react'
 import { Product, ProductVariantOption } from '../types'
 
 interface ProductCardProps {
@@ -54,10 +54,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const origDisplay = isNio ? origPriceNio : origPriceUsd
 
   return (
-    <div className="product-card flex flex-col justify-between overflow-hidden bg-white p-3.5 sm:p-4 group relative">
+    <article className="group relative flex flex-col justify-between rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 border border-[#E4EBE2]/80">
       <div>
         {/* Product Image */}
-        <div className="relative w-full aspect-4/3 rounded-xl bg-[#ECF1EA] flex items-center justify-center overflow-hidden mb-3">
+        <div className="relative w-full aspect-square bg-[#F8FAFC] flex items-center justify-center overflow-hidden">
           <button
             type="button"
             onClick={() => onOpenDetail?.(product)}
@@ -70,7 +70,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 alt={product.name}
                 referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-contain p-2.5 group-hover:scale-105 transition-transform duration-300"
                 loading="lazy"
               />
             ) : (
@@ -87,42 +87,32 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {hasDiscount && (
             <div className="absolute top-2 left-2 z-10 pointer-events-none">
-              <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#1F4D3A] text-white text-[11px] font-bold tabular-nums">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#1F4D3A] text-white text-xs font-bold tabular-nums shadow-xs">
                 -{product.discount_percentage}%
               </span>
             </div>
           )}
         </div>
 
-        {/* Clean Metadata + Title */}
-        <div className="space-y-1">
-          {(product.brand || (product.stock !== null && product.stock !== undefined)) && (
-            <div className="flex items-center gap-1.5 text-[11px] text-[#526058]">
-              {product.brand && (
-                <span className="font-semibold text-[#4E7A5B] truncate">{product.brand}</span>
-              )}
-              {product.brand && product.stock !== null && product.stock !== undefined && (
-                <span aria-hidden="true">·</span>
-              )}
-              {product.stock !== null && product.stock !== undefined && (
-                <span className={product.stock > 0 ? 'text-[#4E7A5B] font-medium' : 'text-[#8B5A2B] font-medium'}>
-                  {product.stock > 0 ? 'Disponible' : 'Bajo pedido'}
-                </span>
-              )}
-            </div>
+        {/* Brand + Title */}
+        <div className="flex flex-col gap-1 px-3 pt-2.5 border-t border-[#E4EBE2]/70">
+          {product.brand && (
+            <span className="text-[10px] font-semibold text-[#525252] uppercase tracking-widest truncate">
+              {product.brand}
+            </span>
           )}
 
-          <h4
+          <h3
             onClick={() => onOpenDetail?.(product)}
-            className="font-bold text-[#161B18] text-sm leading-snug line-clamp-2 text-left hover:text-[#1F4D3A] transition-colors cursor-pointer"
+            className="font-medium text-[#161B18] text-sm leading-snug line-clamp-2 text-left hover:text-[#1F4D3A] transition-colors cursor-pointer"
           >
             {product.name}
-          </h4>
+          </h3>
         </div>
 
         {/* Variants Selector */}
         {normalizedOptions.length > 1 && (
-          <div className="mt-2.5">
+          <div className="px-3 mt-2">
             <div className="flex flex-wrap gap-1">
               {normalizedOptions.map((opt, idx) => {
                 const isSelected = selectedVariant?.name === opt.name
@@ -131,7 +121,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     key={idx}
                     type="button"
                     onClick={() => setSelectedVariant(opt)}
-                    className={`text-[11px] px-2 py-1 rounded-md font-semibold transition-colors cursor-pointer ${
+                    className={`text-[11px] px-2 py-0.5 rounded-md font-semibold transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-[#1F4D3A] text-white'
                         : 'bg-[#ECF1EA] text-[#161B18] hover:bg-[#DCE6DA]'
@@ -146,63 +136,70 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         )}
       </div>
 
-      {/* Pricing & Cart Controls */}
-      <div className="pt-3 border-t border-[#E4EBE2] mt-3 space-y-2.5">
-        <div className="flex items-baseline justify-between gap-2">
-          <div>
-            {hasDiscount && (
-              <div className="text-[11px] text-[#6B7870] line-through tabular-nums">
-                {primarySymbol} {origDisplay.toLocaleString(isNio ? 'es-NI' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-              </div>
-            )}
-            <div className="text-base font-bold text-[#1F4D3A] leading-tight tabular-nums">
-              {primarySymbol} {primaryPrice.toLocaleString(isNio ? 'es-NI' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-              <span className="text-xs font-normal text-[#526058] ml-1">/{unitLabel}</span>
-            </div>
-          </div>
-          <div className="text-[11px] text-[#526058] font-medium tabular-nums">
-            ≈ {isNio ? '$' : 'C$'} {(isNio ? effectivePriceUsd : effectivePriceNio).toLocaleString(isNio ? 'en-US' : 'es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-          </div>
-        </div>
-
+      {/* Pricing & Circular Add-to-Cart Footer */}
+      <div className="px-3 pb-3 pt-2 mt-auto">
         {cartQuantity > 0 ? (
-          <div className="flex items-center justify-between bg-[#ECF1EA] rounded-xl p-1 border border-[#D5DED2]">
-            <button
-              type="button"
-              onClick={() => onUpdateQuantity(product.id, cartQuantity - 1, selectedVariant?.name)}
-              className="w-8 h-8 rounded-lg bg-white hover:bg-[#DCE6DA] text-[#161B18] flex items-center justify-center transition-colors cursor-pointer"
-              aria-label="Disminuir cantidad"
-            >
-              <Minus className="w-3.5 h-3.5" />
-            </button>
-            <div className="flex flex-col items-center">
-              <span className="text-xs font-bold text-[#161B18] leading-none tabular-nums">
-                {cartQuantity}
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span className="text-base font-bold text-[#1F4D3A] leading-tight tabular-nums whitespace-nowrap">
+                {primarySymbol}{primaryPrice.toLocaleString(isNio ? 'es-NI' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </span>
-              <span className="text-[10px] text-[#526058] leading-none mt-0.5">
-                {unitLabel}
-              </span>
+              {hasDiscount && (
+                <span className="text-xs text-[#6B7870] line-through tabular-nums truncate">
+                  {primarySymbol}{origDisplay.toLocaleString(isNio ? 'es-NI' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
+              )}
             </div>
-            <button
-              type="button"
-              onClick={() => onUpdateQuantity(product.id, cartQuantity + 1, selectedVariant?.name)}
-              className="w-8 h-8 rounded-lg bg-[#1F4D3A] hover:bg-[#173B2C] text-white flex items-center justify-center transition-colors cursor-pointer"
-              aria-label="Aumentar cantidad"
-            >
-              <Plus className="w-3.5 h-3.5" />
-            </button>
+            <div className="flex items-center justify-between bg-[#ECF1EA] rounded-full p-1 border border-[#D5DED2]">
+              <button
+                type="button"
+                onClick={() => onUpdateQuantity(product.id, cartQuantity - 1, selectedVariant?.name)}
+                className="w-7 h-7 rounded-full bg-white hover:bg-[#DCE6DA] text-[#161B18] flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Disminuir cantidad"
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </button>
+              <span className="text-xs font-bold text-[#161B18] tabular-nums">
+                {cartQuantity} <span className="text-[10px] font-normal text-[#526058]">{unitLabel}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => onUpdateQuantity(product.id, cartQuantity + 1, selectedVariant?.name)}
+                className="w-7 h-7 rounded-full bg-[#1F4D3A] hover:bg-[#173B2C] text-white flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Aumentar cantidad"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         ) : (
-          <button
-            type="button"
-            onClick={() => onAddToCart(product, selectedVariant)}
-            className="w-full flex items-center justify-center gap-2 bg-[#1F4D3A] hover:bg-[#173B2C] active:scale-[0.98] text-white text-xs font-bold py-2.5 px-3 rounded-xl transition-all cursor-pointer"
-          >
-            <ShoppingCart className="w-3.5 h-3.5 text-[#DCE6DA]" />
-            <span>Agregar</span>
-          </button>
+          <div className="flex items-end justify-between gap-2">
+            <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
+              <span className="text-base font-bold text-[#1F4D3A] leading-tight tabular-nums whitespace-nowrap">
+                {primarySymbol}{primaryPrice.toLocaleString(isNio ? 'es-NI' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              </span>
+              {hasDiscount && (
+                <span className="text-xs text-[#6B7870] line-through tabular-nums truncate">
+                  {primarySymbol}{origDisplay.toLocaleString(isNio ? 'es-NI' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
+              )}
+              {!hasDiscount && (
+                <span className="text-[11px] text-[#526058] whitespace-nowrap">
+                  /{unitLabel}
+                </span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => onAddToCart(product, selectedVariant)}
+              className="w-8 h-8 rounded-full bg-[#1F4D3A] hover:bg-[#173B2C] hover:scale-105 active:scale-95 text-white flex items-center justify-center shadow-xs transition-all cursor-pointer shrink-0 ml-auto"
+              aria-label={`Agregar ${product.name} al carrito`}
+            >
+              <Plus className="w-4 h-4 stroke-[2.5]" />
+            </button>
+          </div>
         )}
       </div>
-    </div>
+    </article>
   )
 }

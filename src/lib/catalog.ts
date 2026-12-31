@@ -8,6 +8,9 @@ export interface CatalogFilters {
   sortBy?: SortOption
   priceFilter?: PriceFilter
   onlyDiscounts?: boolean
+  onlyInStock?: boolean
+  maxPrice?: number | null
+  selectedBrands?: string[]
 }
 
 export function filterAndSortProducts(products: Product[], filters: CatalogFilters = {}): Product[] {
@@ -17,6 +20,9 @@ export function filterAndSortProducts(products: Product[], filters: CatalogFilte
     sortBy = 'featured',
     priceFilter = 'all',
     onlyDiscounts = false,
+    onlyInStock = false,
+    maxPrice = null,
+    selectedBrands = [],
   } = filters
 
   let result = [...products]
@@ -29,6 +35,19 @@ export function filterAndSortProducts(products: Product[], filters: CatalogFilte
 
   if (onlyDiscounts) {
     result = result.filter((p) => (p.discount_percentage ?? 0) > 0)
+  }
+
+  if (onlyInStock) {
+    result = result.filter((p) => p.stock === null || p.stock === undefined || p.stock > 0)
+  }
+
+  if (maxPrice !== null && maxPrice !== undefined) {
+    result = result.filter((p) => (p.price_nio || 0) <= maxPrice)
+  }
+
+  if (selectedBrands.length > 0) {
+    const brandSet = new Set(selectedBrands.map((b) => b.toUpperCase()))
+    result = result.filter((p) => p.brand && brandSet.has(p.brand.trim().toUpperCase()))
   }
 
   if (priceFilter !== 'all') {
