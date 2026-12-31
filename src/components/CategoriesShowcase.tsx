@@ -36,17 +36,17 @@ export const CategoriesShowcase: React.FC<CategoriesShowcaseProps> = ({
         </div>
       )}
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3 sm:gap-4">
+      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5 sm:gap-4">
         {discountCount > 0 && (
           <button
             type="button"
             onClick={() => handleOpenCategory('offers')}
-            className="bg-white rounded-2xl border border-[#D5DED2] p-4 flex flex-col items-center justify-center gap-3 hover:border-[#4E7A5B] hover:shadow-sm transition-all cursor-pointer group"
+            className="bg-white rounded-2xl border border-[#D5DED2] p-2.5 sm:p-4 flex flex-col items-center justify-center gap-2 sm:gap-3 hover:border-[#4E7A5B] hover:shadow-sm transition-all cursor-pointer group"
           >
-            <div className="w-20 h-20 rounded-xl bg-[#1F4D3A] text-white flex items-center justify-center group-hover:scale-105 transition-transform">
-              <Tag className="w-9 h-9" />
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[#1F4D3A] text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+              <Tag className="w-7 h-7 sm:w-9 sm:h-9" />
             </div>
-            <span className="text-xs font-bold text-[#161B18] text-center leading-snug">
+            <span className="text-[11px] sm:text-xs font-bold text-[#161B18] text-center leading-snug">
               Ofertas
             </span>
           </button>
@@ -61,9 +61,9 @@ export const CategoriesShowcase: React.FC<CategoriesShowcaseProps> = ({
               key={cat.id}
               type="button"
               onClick={() => handleOpenCategory(cat.id)}
-              className="bg-white rounded-2xl border border-[#D5DED2] p-4 flex flex-col items-center justify-center gap-3 hover:border-[#4E7A5B] hover:shadow-sm transition-all cursor-pointer group"
+              className="bg-white rounded-2xl border border-[#D5DED2] p-2.5 sm:p-4 flex flex-col items-center justify-center gap-2 sm:gap-3 hover:border-[#4E7A5B] hover:shadow-sm transition-all cursor-pointer group"
             >
-              <div className="w-20 h-20 rounded-xl bg-[#ECF1EA] overflow-hidden flex items-center justify-center shrink-0">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[#ECF1EA] overflow-hidden flex items-center justify-center shrink-0">
                 {img ? (
                   <img
                     src={img}
@@ -72,10 +72,10 @@ export const CategoriesShowcase: React.FC<CategoriesShowcaseProps> = ({
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                   />
                 ) : (
-                  <Icon className="w-9 h-9 text-[#1F4D3A] group-hover:scale-105 transition-transform duration-200" />
+                  <Icon className="w-7 h-7 sm:w-9 sm:h-9 text-[#1F4D3A] group-hover:scale-105 transition-transform duration-200" />
                 )}
               </div>
-              <span className="text-xs font-bold text-[#161B18] text-center leading-snug line-clamp-2">
+              <span className="text-[11px] sm:text-xs font-bold text-[#161B18] text-center leading-snug line-clamp-2">
                 {cat.name}
               </span>
             </button>

@@ -23,7 +23,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({
   const visibleCategories = categories.filter((cat) => (categoryCounts[cat.id] || 0) > 0)
 
   return (
-    <div id="category-section" className="bg-[#F6F8F5]/95 backdrop-blur-xs border-b border-[#D5DED2] sticky top-[104px] sm:top-[116px] z-30">
+    <div id="category-section" className="hidden md:block bg-[#F6F8F5]/95 backdrop-blur-xs border-b border-[#D5DED2] sticky top-[104px] sm:top-[116px] z-30">
       <div className="max-w-7xl mx-auto px-4 py-2.5">
         <CategoryGrid
           categories={visibleCategories}

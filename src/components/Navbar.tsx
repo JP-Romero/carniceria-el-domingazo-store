@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   Search, ShoppingBag, Phone, MapPin, X, User, Clock,
-  Mail, Settings, LogIn, Home, ChevronDown, LogOut, Package, LayoutGrid,
+  Mail, Settings, LogIn, Home, ChevronDown, LogOut, Package, Menu,
 } from 'lucide-react'
 import { BusinessInfo, Category } from '../types'
 import { PWAInstallButton } from './PWAInstallButton'
@@ -47,6 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const searchRef = useRef<HTMLDivElement>(null)
   const userMenuRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
+  const location = useLocation()
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -543,12 +544,14 @@ export const Navbar: React.FC<NavbarProps> = ({
     </header>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#D5DED2] shadow-lg">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#D5DED2] shadow-lg">
         <div className="flex items-center justify-around py-2">
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="flex flex-col items-center justify-center gap-1 p-1 text-[#46534B] hover:text-[#1F4D3A] transition-colors"
+            className={`flex flex-col items-center justify-center gap-1 p-1 transition-colors cursor-pointer ${
+              location.pathname === '/' ? 'text-[#1F4D3A]' : 'text-[#46534B] hover:text-[#1F4D3A]'
+            }`}
           >
             <Home className="w-5 h-5" />
             <span className="text-[10px] font-medium">Inicio</span>
@@ -557,9 +560,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => {
-              document.querySelector<HTMLInputElement>('input[type="text"]')?.focus()
+              if (location.pathname !== '/') navigate('/')
+              setTimeout(() => {
+                document.querySelector<HTMLInputElement>('input[type="text"]')?.focus()
+              }, 100)
             }}
-            className="flex flex-col items-center justify-center gap-1 p-1 text-[#46534B] hover:text-[#1F4D3A] transition-colors"
+            className="flex flex-col items-center justify-center gap-1 p-1 text-[#46534B] hover:text-[#1F4D3A] transition-colors cursor-pointer"
           >
             <Search className="w-5 h-5" />
             <span className="text-[10px] font-medium">Buscar</span>
@@ -568,7 +574,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenCart}
-            className="relative flex flex-col items-center justify-center gap-1 p-1 text-[#46534B] hover:text-[#1F4D3A] transition-colors"
+            className="relative flex flex-col items-center justify-center gap-1 p-1 text-[#46534B] hover:text-[#1F4D3A] transition-colors cursor-pointer"
           >
             <ShoppingBag className="w-5 h-5" />
             {cartCount > 0 && (
@@ -582,7 +588,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => navigate(user ? '/profile' : '/login')}
-            className="flex flex-col items-center justify-center gap-1 p-1 text-[#46534B] hover:text-[#1F4D3A] transition-colors"
+            className={`flex flex-col items-center justify-center gap-1 p-1 transition-colors cursor-pointer ${
+              location.pathname === '/profile' || location.pathname === '/login'
+                ? 'text-[#1F4D3A]'
+                : 'text-[#46534B] hover:text-[#1F4D3A]'
+            }`}
           >
             <User className="w-5 h-5" />
             <span className="text-[10px] font-medium">{user ? 'Perfil' : 'Ingresar'}</span>
@@ -590,12 +600,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             type="button"
-            onClick={() => {
-              document.getElementById('category-section')?.scrollIntoView({ behavior: 'smooth' })
-            }}
-            className="flex flex-col items-center justify-center gap-1 p-1 text-[#46534B] hover:text-[#1F4D3A] transition-colors"
+            onClick={() => navigate('/categorias')}
+            className={`flex flex-col items-center justify-center gap-1 p-1 transition-colors cursor-pointer ${
+              location.pathname.startsWith('/categoria')
+                ? 'text-[#1F4D3A]'
+                : 'text-[#46534B] hover:text-[#1F4D3A]'
+            }`}
           >
-            <LayoutGrid className="w-5 h-5" />
+            <Menu className="w-5 h-5" />
             <span className="text-[10px] font-medium">Categorías</span>
           </button>
         </div>
